@@ -17,35 +17,28 @@ Everything here is working material shaped in day-to-day engineering on demandin
 
 Use the whole set as a lightweight rhythm (`shape` into `bake`, backed by on-demand skills and five focused subagents), or borrow a single skill into your own workflow.
 
-## The skills
+## Skills
 
-### Workflow commands (user-invoked)
-
-These stay completely out of context until you call them by name:
-
-- **[`shape`](skills/shape/SKILL.md)**: Think through a problem before production code is written. Tests tacit assumptions, pushes back conclusion-first when a premise fails, looks up repository facts directly, weighs genuinely different designs (dispatching `designer` or throwaway `prototype` code when a choice is costly to reverse), and distills settled choices and testing seams into a short brief.
-- **[`bake`](skills/bake/SKILL.md)**: Take a task from chat, a prompt, a handoff file, or `beads` to verified, reviewed, landed code inside an isolated git worktree. Chooses execution mode from seams, file count, and window weight (`sliced` across parallel worktrees via [`SLICING.md`](skills/bake/SLICING.md), `isolated` in a fresh worker, or `direct` in place), then runs blind review and closed-docket triage before landing.
-- **[`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md)**: Survey a codebase for shallow modules, leakage, and change amplification, propose deepening refactors (guided by [`DEEPENING.md`](skills/improve-codebase-architecture/DEEPENING.md)), and render interactive before/after HTML architecture reports.
-- **[`handoff`](skills/handoff/SKILL.md)**: Capture active task state, decisions, and next steps into a compact handoff file outside the repository so a fresh session can pick up cleanly.
-
-### Micro skills (model-invoked)
-
-Loaded progressively only when the task calls for them:
-
-- **[`tdd`](skills/tdd/SKILL.md)**: Test-first discipline for when the same agent writes both test and implementation: pin behavior at public seams, derive expected values from outside the code under test, and avoid mocking internals.
-- **[`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md)**: Structured diagnosis for hard bugs, intermittent failures, and performance regressions: build a tight red loop, narrow to a minimal repro, test falsifiable hypotheses, and confirm the mechanism before editing.
-- **[`prototype`](skills/prototype/SKILL.md)**: Build throwaway code in isolation to answer a state-model, logic ([`LOGIC.md`](skills/prototype/LOGIC.md)), or UI ([`UI.md`](skills/prototype/UI.md)) question before committing to production structure.
-- **[`writing-for-agents`](skills/writing-for-agents/SKILL.md)**: Principles for writing skills, `AGENTS.md`, and docs agents consume: context pointers, leading words, progressive disclosure, checkable completion criteria, and pruning no-ops.
+| Skill | Invoke | What it does |
+| :--- | :--- | :--- |
+| [`shape`](skills/shape/SKILL.md) | `/shape` | Challenge assumptions, weigh designs, settle a brief |
+| [`bake`](skills/bake/SKILL.md) | `/bake` | Deliver verified, reviewed code in a topic worktree |
+| [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | `/improve-codebase-architecture` | Find shallow modules and render before/after HTML reports |
+| [`handoff`](skills/handoff/SKILL.md) | `/handoff` | Save task state outside the repo for a fresh session |
+| [`tdd`](skills/tdd/SKILL.md) | auto | Seam-level tests derived outside the implementation |
+| [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | auto | Minimal repro, falsifiable hypotheses, mechanism before edits |
+| [`prototype`](skills/prototype/SKILL.md) | auto | Throwaway code to settle a state-model or UI question |
+| [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | auto | Write concise skills and `AGENTS.md` without bloat |
 
 ## Subagents
 
-Five small roles with clear boundaries, kept consistent across all three harnesses:
-
-- **`scout`**: Fast read-only codebase recon to locate symbols, trace flows, and map unfamiliar modules before changes.
-- **`designer`**: Interface, flow, and system design proposals with explicit trade-offs; read-only on the repo, with a shell bench for quick throwaway spikes.
-- **`worker`**: End-to-end implementation strictly inside a brief, loading `tdd` when behavior or interfaces change and escalating rather than guessing when contracts are unclear.
-- **`reviewer`**: Blind diff review over `base..HEAD` reporting concrete defects and the exact inputs or states that trigger them.
-- **`researcher`**: Sourced web research for questions the repository cannot answer, returning conclusions first with inline citations.
+| Agent | Role |
+| :--- | :--- |
+| `scout` | Read-only codebase recon to locate files, symbols, and flows |
+| `designer` | Interface and system design proposals with throwaway spikes |
+| `worker` | Scoped end-to-end implementation following `tdd` |
+| `reviewer` | Blind diff review over `base..HEAD` reporting concrete defect triggers |
+| `researcher` | Sourced web research returning conclusions first with citations |
 
 ## Install
 
