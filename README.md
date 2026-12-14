@@ -76,6 +76,8 @@ Pi loads the skills natively; subagents are picked up automatically by any Pi su
 npx skills add madebymlai/uSkills
 ```
 
+Optional baseline rules for git flow, closed-docket review triage, blind subagent briefs, and design principles live in [AGENTS.md](AGENTS.md) if you want to copy them into your global agent config.
+
 ## License
 
 Released under the [MIT License](LICENSE). Use it as-is, fork it, or lift whichever skills fit your setup.
