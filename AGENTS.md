@@ -4,12 +4,6 @@
 
 Stay on the current branch unless asked to switch. Follow the repo's branch flow: if it uses pull requests (per its guidelines, PR merges in recent `git log`, or branch protection), push a new branch and open a PR when done; otherwise keep it local, merge it into the base branch when done, and leave pushing to the user.
 
-## bd (beads)
-
-bd (beads) is ephemeral agent-to-agent handoff state. Run `bd prime` before the first beads action in a session and again after context compaction, and follow what it prints.
-
-Never name bd issues in comments, branch names or commits.
-
 ## Workflow
 
 Review findings are claims, not instructions. Before making review-driven edits, freeze the findings into a closed docket and classify each as FIX or WONTFIX against the governing spec, the documented standards, and the changed lines. Address only FIX items. A finding whose fix adds complexity without fixing a defect is WONTFIX. A follow-up review verifies those fixes and any regression they introduced; it does not expand into unchanged code.
