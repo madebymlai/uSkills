@@ -6,3 +6,5 @@ Use when context isolation beats a single window. Cut along context into the few
 2. When slices share unfamiliar groundwork, dispatch one scout subagent to write notes outside the repository so workers skip redundant discovery.
 3. Launch one worker subagent per `bd ready` slice in parallel, each in its own git worktree and branch off the topic branch. Create each worktree first and give the subagent that path as its working directory. Pass pointers only, such as the epic id, ticket id, note path, and topic branch tip, so workers read the source directly rather than lossy summaries. Instruct each worker to commit its work and merge the topic branch tip into its branch before reporting done.
 4. As each worker finishes, merge its branch into the topic branch inside the topic worktree, remove the slice worktree and branch, close its ticket, and dispatch any newly `bd ready` slices until every child ticket is closed. Settle a blocked worker before launching downstream dependents.
+
+If `bd` is not installed, track the slice graph and briefs as files in the OS temp directory (`mktemp -d`) and pass those paths instead.
