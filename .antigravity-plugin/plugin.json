@@ -1,0 +1,7 @@
+{
+  "name": "uskills",
+  "displayName": "uSkills",
+  "version": "0.1.0",
+  "description": "Portable coding-agent skills and subagents for Antigravity, Claude Code, and Pi.",
+  "repository": "https://github.com/madebymlai/uSkills"
+}

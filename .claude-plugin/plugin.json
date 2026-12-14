@@ -1,0 +1,15 @@
+{
+  "name": "uskills",
+  "description": "Portable coding-agent skills and subagents for Claude Code, Antigravity, and Pi.",
+  "author": {
+    "name": "laimk"
+  },
+  "repository": "https://github.com/madebymlai/uSkills",
+  "agents": [
+    "./agents-claude/designer.md",
+    "./agents-claude/researcher.md",
+    "./agents-claude/reviewer.md",
+    "./agents-claude/scout.md",
+    "./agents-claude/worker.md"
+  ]
+}

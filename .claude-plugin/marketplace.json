@@ -1,0 +1,14 @@
+{
+  "name": "uskills",
+  "description": "Portable coding-agent skills and subagents",
+  "owner": {
+    "name": "laimk"
+  },
+  "plugins": [
+    {
+      "name": "uskills",
+      "source": "./",
+      "description": "Skills and subagents shared across Claude Code, Antigravity, and Pi"
+    }
+  ]
+}
