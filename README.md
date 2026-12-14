@@ -19,16 +19,18 @@ Use the whole set as a lightweight rhythm (`shape` into `bake`, backed by on-dem
 
 ## Skills
 
-| Skill | Invoke | What it does |
-| :--- | :--- | :--- |
-| [`shape`](skills/shape/SKILL.md) | `/shape` | Challenge assumptions, weigh designs, settle a brief |
-| [`bake`](skills/bake/SKILL.md) | `/bake` | Deliver verified, reviewed code in a topic worktree |
-| [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | `/improve-codebase-architecture` | Find shallow modules and render before/after HTML reports |
-| [`handoff`](skills/handoff/SKILL.md) | `/handoff` | Save task state outside the repo for a fresh session |
-| [`tdd`](skills/tdd/SKILL.md) | auto | Seam-level tests derived outside the implementation |
-| [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | auto | Minimal repro, falsifiable hypotheses, mechanism before edits |
-| [`prototype`](skills/prototype/SKILL.md) | auto | Throwaway code to settle a state-model or UI question |
-| [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | auto | Write concise skills and `AGENTS.md` without bloat |
+Slash commands run when you invoke them; the rest load automatically when relevant.
+
+| Skill | What it does |
+| :--- | :--- |
+| [`/shape`](skills/shape/SKILL.md) | Challenge assumptions, weigh designs, settle a brief |
+| [`/bake`](skills/bake/SKILL.md) | Deliver verified, reviewed code in a topic worktree |
+| [`/improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Find shallow modules and render before/after HTML reports |
+| [`/handoff`](skills/handoff/SKILL.md) | Save task state outside the repo for a fresh session |
+| [`tdd`](skills/tdd/SKILL.md) | Seam-level tests derived outside the implementation |
+| [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | Minimal repro, falsifiable hypotheses, mechanism before edits |
+| [`prototype`](skills/prototype/SKILL.md) | Throwaway code to settle a state-model or UI question |
+| [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | Write concise skills and `AGENTS.md` without bloat |
 
 ## Subagents
 
