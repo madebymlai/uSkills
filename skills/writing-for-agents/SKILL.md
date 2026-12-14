@@ -83,7 +83,7 @@ You cannot choose between them from the inside. Confidence in a phrasing does no
 
 Search wide before you search narrow. Describe the page you want rather than listing keywords, and leave out the names of the sources you expect to find: naming them turns the search into a confirmation of what you already believed, and hands back a corpus you pre-filtered. Let the wide pass tell you which vocabulary exists, then narrow onto the term that keeps recurring.
 
-Take the term the sources use rather than the paraphrase you would have written. _Laundering_ for an expected value computed by the code under test, _over-editing_ for a diff larger than the fix it carries, _seam_ for the boundary a test observes from: each arrives already carrying the failure it names, which is the work a coinage cannot do.
+Take the term the sources use rather than the paraphrase you would have written. _Tautological test_ for an expected value computed by the code under test, _over-editing_ for a diff larger than the fix it carries, _seam_ for the boundary a test observes from: each arrives already carrying the failure it names, which is the work a coinage cannot do.
 
 ## Phrasing
 
