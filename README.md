@@ -19,10 +19,12 @@ Use the whole set as a lightweight rhythm (`shape` into `bake`, backed by on-dem
 
 ## Core workflow
 
-Most day-to-day work runs through two commands:
+Frontier models already know how to write code; heavy multi-stage pipelines mostly spend context on paperwork and box in their judgment. μSkills reduces the daily loop to two light commands that put structure only where models reliably slip, leaving the rest of the model's attention for the problem itself:
 
-1. **[`/shape`](skills/shape/SKILL.md)**: Think through the problem before writing production code. Tests tacit assumptions, weighs genuinely different designs, and settles choices and testing seams into a short brief.
-2. **[`/bake`](skills/bake/SKILL.md)**: Take that brief into an isolated git worktree, pick the execution mode (`sliced`, `isolated`, or `direct`) from seams, file count, and window weight, run checks and blind review, and land it.
+1. **[`/shape`](skills/shape/SKILL.md)**: Keep the design space open before code locks it in. Pressure-test tacit assumptions, look up the real code, weigh genuinely different approaches (using `designer` or throwaway `prototype` code when a choice is hard to reverse), and settle only the decisions and testing seams that matter.
+2. **[`/bake`](skills/bake/SKILL.md)**: Turn settled intent into delivered code without micromanaging the implementation. Isolates edits in a git worktree, matches execution to the change and context weight (in place, in a fresh worker, or across parallel slices), runs checks green, and puts a blind `reviewer` over the diff before landing.
+
+The strength is as much in what is left out: no permanent spec documents to maintain, no forced ceremony on small tasks (go straight to `/bake` when the direction is already clear), and instructions short enough that the model spends its context on your codebase instead of on the framework.
 
 ## Auxiliary skills
 
