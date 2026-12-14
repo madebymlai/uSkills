@@ -71,4 +71,18 @@ describe("uSkills plugin manifests and agent parity", () => {
     assert.match(manifest.name, /^[a-z0-9]+(-[a-z0-9]+)*$/);
     assert.equal(manifest.name, "uskills");
   });
+
+  it("keeps Pi subagent frontmatter invariants (auto-exit, codemode, no spawning tools)", () => {
+    for (const file of listMarkdown("agents-pi")) {
+      const text = readFileSync(join(ROOT, "agents-pi", file), "utf8");
+      const frontmatter = text.split("---\n")[1] ?? "";
+      assert.match(frontmatter, /^auto-exit:\s*true$/m, `agents-pi/${file} must set auto-exit: true`);
+      const toolsLine = frontmatter.match(/^tools:\s*(.+)$/m)?.[1] ?? "";
+      const tools = toolsLine.split(",").map((t) => t.trim());
+      assert.ok(tools.includes("codemode"), `agents-pi/${file} must include codemode`);
+      for (const forbidden of ["subagent", "subagents_list"]) {
+        assert.ok(!tools.includes(forbidden), `agents-pi/${file} must not grant ${forbidden}`);
+      }
+    }
+  });
 });
