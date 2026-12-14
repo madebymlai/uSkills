@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 108" width="520" height="108" role="img" aria-label="uSkills">
+  <title>uSkills</title>
+  <g transform="translate(10, 18)">
+    <rect x="10" y="6" width="11" height="62" rx="2" fill="#f0f6fc"/>
+    <rect x="43" y="6" width="11" height="44" rx="2" fill="#f0f6fc"/>
+    <rect x="10" y="39" width="44" height="11" rx="2" fill="#f0f6fc"/>
+    <rect x="43" y="57" width="11" height="11" rx="2" fill="#2dd4bf"/>
+  </g>
+  <text x="96" y="70" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="62" font-weight="600" letter-spacing="-1.8" fill="#f0f6fc">uSkills</text>
+  <text x="98" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#8b949e" letter-spacing="0.1">Micro skills and subagents for coding agents</text>
+</svg>
