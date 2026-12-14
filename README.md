@@ -17,14 +17,17 @@ Everything here is working material shaped in day-to-day engineering on demandin
 
 Use the whole set as a lightweight rhythm (`shape` into `bake`, backed by on-demand skills and five focused subagents), or borrow a single skill into your own workflow.
 
-## Skills
+## Core workflow
 
-Slash commands run when you invoke them; the rest load automatically when relevant.
+Most day-to-day work runs through two commands:
+
+1. **[`/shape`](skills/shape/SKILL.md)**: Think through the problem before writing production code. Tests tacit assumptions, weighs genuinely different designs, and settles choices and testing seams into a short brief.
+2. **[`/bake`](skills/bake/SKILL.md)**: Take that brief into an isolated git worktree, pick the execution mode (`sliced`, `isolated`, or `direct`) from seams, file count, and window weight, run checks and blind review, and land it.
+
+## Auxiliary skills
 
 | Skill | What it does |
 | :--- | :--- |
-| [`/shape`](skills/shape/SKILL.md) | Challenge assumptions, weigh designs, settle a brief |
-| [`/bake`](skills/bake/SKILL.md) | Deliver verified, reviewed code in a topic worktree |
 | [`/improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Find shallow modules and render before/after HTML reports |
 | [`/handoff`](skills/handoff/SKILL.md) | Save task state outside the repo for a fresh session |
 | [`tdd`](skills/tdd/SKILL.md) | Seam-level tests derived outside the implementation |
