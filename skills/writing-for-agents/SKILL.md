@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+description: Writing documents for agents. Use when creating or editing agent instructions, prompts, or reference docs.
 ---
 
 Operational reference for any document an agent consumes (a skill, `AGENTS.md`/`CLAUDE.md`, or a pointed-to doc). Packaging differs; the levers that make an agent's _process_ predictable are the same. For skill frontmatter, invocation choice, and router skills, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md).
