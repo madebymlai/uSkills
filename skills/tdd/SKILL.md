@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: TDD for logic, state, or public interface changes. Use before implementing to write spec-derived tests at public seams and run red-green-refactor.
+description: TDD at public seams. Use before implementing logic, state, or public interfaces, or when asked to write tests or use TDD.
 ---
 
 # Test-Driven Development
