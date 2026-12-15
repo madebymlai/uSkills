@@ -1,44 +1,129 @@
 #!/usr/bin/env bash
-# Human-in-the-loop reproduction loop.
-# Copy this file, edit the steps below, and run it.
-# The agent runs the script; the user follows prompts in their terminal.
+# Human-in-the-loop reproduction script template.
 #
-# Usage:
-#   bash hitl-loop.template.sh
+# For the agent:
+#   1. Copy this file to a temp path (e.g. /tmp/repro-check.sh).
+#   2. Set TITLE and WATCH_FOR, then edit the steps between the markers.
+#   3. Ask the user to run `bash /tmp/repro-check.sh` in their terminal.
+#   4. Read RESULT_FILE (default: /tmp/hitl-result.txt) once they finish.
 #
-# Two helpers:
-#   step "<instruction>"          → show instruction, wait for Enter
-#   capture VAR "<question>"      → show question, read response into VAR
-#
-# At the end, captured values are printed as KEY=VALUE for the agent to parse.
-#
-# `capture` prints its value back to the terminal, where the agent reads it,
-# so capture observations, and leave signing in to the user as a `step`.
+# Helpers:
+#   do_step   "<action>"         Prompt user to perform an action (never captured; use for logins)
+#   ask_yn    VAR "<question>"   Ask a yes/no question (records "yes" or "no")
+#   ask_text  VAR "<question>"   Ask for a single-line observation (Enter to skip)
+#   ask_paste VAR "<question>"   Ask for multi-line text/errors (empty line to finish)
 
 set -euo pipefail
 
-step() {
-  printf '\n>>> %s\n' "$1"
-  read -r -p "    [Enter when done] " _
+RESULT_FILE="${RESULT_FILE:-/tmp/hitl-result.txt}"
+STEP=0
+CAPTURED_KEYS=()
+
+if [[ ! -t 0 ]]; then
+  printf 'Error: this script requires an interactive terminal.\n' >&2
+  printf 'Ask the user to run: bash %s\n' "$0" >&2
+  exit 1
+fi
+
+if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
+  C_BOLD=$'\033[1m' C_DIM=$'\033[2m' C_CYAN=$'\033[36m' C_GREEN=$'\033[32m' C_YELLOW=$'\033[33m' C_RESET=$'\033[0m'
+else
+  C_BOLD='' C_DIM='' C_CYAN='' C_GREEN='' C_YELLOW='' C_RESET=''
+fi
+
+trap 'printf "\n%sCancelled.%s\n" "$C_YELLOW" "$C_RESET"; exit 130' INT
+
+header() {
+  local title="$1" watch_for="$2"
+  printf '\n%s============================================================%s\n' "$C_CYAN" "$C_RESET"
+  printf '  %sREPRO CHECK:%s %s\n' "$C_BOLD" "$C_RESET" "$title"
+  printf '  %sWATCH FOR:  %s %s\n' "$C_BOLD" "$C_RESET" "$watch_for"
+  printf '%s============================================================%s\n' "$C_CYAN" "$C_RESET"
+  printf '  %sPress Enter to advance steps, or Ctrl-C anytime to cancel.%s\n' "$C_DIM" "$C_RESET"
 }
 
-capture() {
-  local var="$1" question="$2" answer
-  printf '\n>>> %s\n' "$question"
-  read -r -p "    > " answer
-  printf -v "$var" '%s' "$answer"
+do_step() {
+  STEP=$((STEP + 1))
+  printf '\n%s[%d] DO:%s %s\n' "$C_BOLD" "$STEP" "$C_RESET" "$1"
+  printf '    %sPress Enter when done...%s ' "$C_DIM" "$C_RESET"
+  read -r _
+}
+
+ask_yn() {
+  local var="$1" question="$2" raw="" lower=""
+  STEP=$((STEP + 1))
+  printf '\n%s[%d] CHECK:%s %s\n' "$C_BOLD" "$STEP" "$C_RESET" "$question"
+  while true; do
+    printf '    [y/n]: '
+    read -r raw
+    lower=$(printf '%s' "$raw" | tr '[:upper:]' '[:lower:]')
+    case "$lower" in
+      y|yes) printf -v "$var" 'yes'; break ;;
+      n|no)  printf -v "$var" 'no';  break ;;
+      *)     printf '    %sPlease type y or n.%s\n' "$C_YELLOW" "$C_RESET" ;;
+    esac
+  done
+  CAPTURED_KEYS+=("$var")
+}
+
+ask_text() {
+  local var="$1" question="$2" answer=""
+  STEP=$((STEP + 1))
+  printf '\n%s[%d] NOTE:%s %s %s(Enter to skip)%s\n' "$C_BOLD" "$STEP" "$C_RESET" "$question" "$C_DIM" "$C_RESET"
+  printf '    > '
+  read -r answer
+  printf -v "$var" '%s' "${answer:-none}"
+  CAPTURED_KEYS+=("$var")
+}
+
+ask_paste() {
+  local var="$1" question="$2" line="" buf=""
+  STEP=$((STEP + 1))
+  printf '\n%s[%d] PASTE:%s %s\n' "$C_BOLD" "$STEP" "$C_RESET" "$question"
+  printf '    %s(Paste one or more lines; press Enter on an empty line when done, or immediately to skip)%s\n' "$C_DIM" "$C_RESET"
+  while printf '    > ' && IFS= read -r line; do
+    [[ -z "$line" ]] && break
+    if [[ -z "$buf" ]]; then
+      buf="$line"
+    else
+      buf="${buf}"$'\n'"${line}"
+    fi
+  done
+  printf -v "$var" '%s' "${buf:-none}"
+  CAPTURED_KEYS+=("$var")
+}
+
+write_results() {
+  local out="" key="" val=""
+  out+="TITLE=${TITLE}"$'\n'
+  out+="WATCH_FOR=${WATCH_FOR}"$'\n'
+  for key in "${CAPTURED_KEYS[@]}"; do
+    val="${!key}"
+    if [[ "$val" == *$'\n'* ]]; then
+      out+="${key}<<EOF"$'\n'"${val}"$'\n'"EOF"$'\n'
+    else
+      out+="${key}=${val}"$'\n'
+    fi
+  done
+  printf '%s' "$out" > "$RESULT_FILE"
+  printf '\n%s============================================================%s\n' "$C_GREEN" "$C_RESET"
+  printf '  %sDONE.%s Saved to %s\n' "$C_BOLD" "$C_RESET" "$RESULT_FILE"
+  printf '  %sReply "done" to the agent (or paste the block below):%s\n' "$C_DIM" "$C_RESET"
+  printf '%s============================================================%s\n' "$C_GREEN" "$C_RESET"
+  printf '%s' "$out"
 }
 
 # --- edit below ---------------------------------------------------------
 
-step "Open the app at http://localhost:3000 and sign in."
+TITLE="Describe the bug check in one line"
+WATCH_FOR="Describe the exact error or wrong behavior to look for"
 
-capture ERRORED "Click the 'Export' button. Did it throw an error? (y/n)"
+header "$TITLE" "$WATCH_FOR"
 
-capture ERROR_MSG "Paste the error message (or 'none'):"
+do_step "Open the app at http://localhost:3000 and sign in."
+ask_yn REPRODUCED "Click 'Export'. Did the bug happen?"
+ask_paste ERROR_MSG "Paste the error message or console output, if any."
 
 # --- edit above ---------------------------------------------------------
 
-printf '\n--- Captured ---\n'
-printf 'ERRORED=%s\n' "$ERRORED"
-printf 'ERROR_MSG=%s\n' "$ERROR_MSG"
+write_results

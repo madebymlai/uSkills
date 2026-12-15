@@ -18,7 +18,7 @@ Pick the fastest automated signal that reaches the bug:
 - Minimal harness: boot the smallest subsystem (mocking unrelated dependencies) that invokes the failing path directly.
 - Property or fuzz loop: run hundreds of generated inputs to expose "sometimes wrong output" bugs.
 - Bisection or differential loop: automate a check for `git bisect run`, or run the same input across old vs new versions or configs and diff outputs.
-- Human-in-the-loop (last resort): when UI clicks are unavoidable, drive the user with `scripts/hitl-loop.template.sh` so answers come back as structured output.
+- Human-in-the-loop (last resort): when manual UI steps are unavoidable, copy and fill in `scripts/hitl-loop.template.sh`, have the user run it in their terminal, and read its saved structured result file.
 
 Tighten the loop until it is fast (seconds, not minutes), deterministic (pinned clock, seeded RNG, isolated state and network), unattended, and sharp (asserts the user's exact symptom rather than merely crashing or exiting non-zero). For intermittent bugs or Heisenbugs, amplify the reproduction rate first by repeating 100x, parallelizing, adding contention, constraining resources, or narrowing timing windows until it reproduces reliably (a 50% flake is debuggable; 1% is not).
 
