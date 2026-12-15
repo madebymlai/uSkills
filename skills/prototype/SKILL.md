@@ -1,26 +1,25 @@
 ---
 name: prototype
-description: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+description: Throwaway prototype for an open design question. Use to feel out a state model or business logic, or explore parallel UI directions.
 ---
 
 # Prototype
 
-A prototype is throwaway code that answers a question. The question decides the shape.
+A throwaway prototype embodies one open design question so you can observe the answer instead of guessing on paper.
 
 ## Pick a branch
 
-Identify which question is being answered, using the user's prompt, the surrounding code, or by asking if the user is around:
+Route by the question being settled (ask whoever dispatched you if genuinely ambiguous; if unreachable, match the surrounding code and state the assumption visibly in the prototype):
 
-- "Does this logic / state model feel right?" → [LOGIC.md](LOGIC.md). Build a single shareable HTML file (free-play buttons plus tabbed guided walkthroughs) that pushes the state machine through cases that are hard to reason about on paper, and that a non-developer can drive.
-- "What should this look like?" → [UI.md](UI.md). Generate several radically different UI variations on a single route, switchable via a URL search param and a floating bottom bar.
+- State transitions, business rules, data shape, or API feel: read [LOGIC.md](LOGIC.md) and build a single shareable HTML file over a pure functional core.
+- Layout, information hierarchy, or interaction design: read [UI.md](UI.md) and build parallel, structurally distinct UI variants on one switchable route.
 
-The two branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.
+## Shared guardrails
 
-## Rules that apply to both
+State the design question and any assumptions you had to make visibly at the top of the prototype; surface open product ambiguities instead of silently inventing policy.
 
-1. Throwaway from day one, and clearly marked as such. Locate the prototype code close to where it will actually be used (next to the module or page it's prototyping for) so context is obvious, but name it so a casual reader can see it's a prototype, not production. For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.
-2. Trivial to run. A UI prototype starts from one command in the project's task runner: `pnpm <name>`, `python <path>`, `bun <path>`, etc. A logic demo is a single HTML file the user double-clicks. Either way, no thinking required to start it.
-3. No persistence by default. State lives in memory. Persistence is the thing the prototype is _checking_, not something it should depend on. If the question explicitly involves a database, hit a scratch DB or a local file with a clear "PROTOTYPE, wipe me" name.
-4. Skip the polish. No tests, no error handling beyond what makes the prototype _runnable_, no abstractions. The point is to learn something fast.
-5. Surface the state. After every action (logic) or on every variant switch (UI), print or render the full relevant state so the user can see what changed.
-6. Delete it when done. Once the prototype settles the question, carry the validated decision (or pure logic module) into the real code and remove the throwaway prototype files so nothing rots in the repository.
+Keep the artifact strictly disposable: omit tests, abstractions, persistence, and defensive error handling beyond what makes it runnable. Keep state in memory and stub every write or external mutation; if persistence itself is the question, isolate it in an obviously named scratch store.
+
+Place prototype code beside the module or route it informs, obeying existing project conventions and naming it clearly as a prototype so nothing mixes with production imports. Make starting it a one-step action (double-click HTML for logic; the project's existing dev command for UI).
+
+Never promote throwaway prototype code directly to production. Once the question is settled, carry the decision into production code written under normal engineering discipline (or extract and test-drive the validated pure core) and delete all throwaway files.
