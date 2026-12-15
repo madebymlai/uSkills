@@ -26,19 +26,17 @@ If you genuinely cannot build a loop, stop, list what you tried, and ask the use
 
 Gate: one named command, already run with its output shown, that goes red on the user's exact symptom, runs fast and unattended, and repeats reliably.
 
-## Phase 2: Reproduce and minimize
+## Phase 2: Minimize the repro
 
-Re-run the command to verify it hits the exact symptom the user reported (not an adjacent failure) and record the baseline error, output, or timing.
+Record the baseline error, output, or timing from Phase 1, then shrink the repro by cutting unrelated inputs, callers, config, and steps (re-running after each cut to confirm the exact same symptom still fails, not an adjacent error).
 
-Minimize the repro by cutting inputs, callers, config, data, and steps one at a time, re-running after each cut. Fewer moving parts shrink the hypothesis space and yield a clean regression test.
-
-Gate: removing any single remaining element turns the loop green.
+Gate: a small, isolated repro with unrelated layers and inputs stripped away that still fails on the exact baseline symptom.
 
 ## Phase 3: Hypothesize
 
 Write 3 to 5 ranked, falsifiable hypotheses before testing any of them; single-hypothesis debugging anchors on the first plausible guess. State each as a concrete prediction: if X is the cause, changing Y will clear the failure or changing Z will worsen it. Discard or sharpen any guess that cannot make a falsifiable prediction.
 
-Share the ranked list with the user before testing so domain context can re-rank or prune it, then continue with your ranking without blocking.
+When working interactively, share the ranked list with the user before testing so domain context can re-rank or prune it, then proceed without blocking.
 
 ## Phase 4: Instrument and bisect
 
