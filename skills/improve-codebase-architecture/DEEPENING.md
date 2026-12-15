@@ -4,32 +4,32 @@ Vocabulary and dependency rules for deepening shallow modules into deep ones.
 
 ## Glossary
 
-Use these terms consistently instead of "component," "service," "API," or "boundary":
+Use these terms instead of "component," "service," "API," or "boundary":
 
-- Module: anything with an interface and an implementation (function, class, package, or tier-spanning slice).
-- Interface: everything a caller must know to use the module correctly: signature, invariants, ordering constraints, error modes, configuration, and performance characteristics.
-- Implementation: the body of code inside a module.
-- Depth: leverage at the interface: how much behavior a caller or test exercises per unit of interface they have to learn.
-- Seam: the location where a module's interface lives and behavior can be altered without editing in that place.
-- Adapter: a concrete thing sitting at a seam that satisfies an interface.
+- Module: unit with interface and implementation (function, class, package, or slice).
+- Interface: all a caller must know (signature, invariants, ordering, errors, config, perf).
+- Implementation: code body inside a module.
+- Depth: behavior exercised per unit of interface learned.
+- Seam: where a module's interface lives and behavior can alter without editing there.
+- Adapter: concrete piece at a seam satisfying an interface.
 - Leverage: capability callers get per unit of interface learned.
-- Locality: change, bugs, knowledge, and verification concentrating in one place rather than spreading across callers.
+- Locality: change, bugs, knowledge, and tests concentrating in one place.
 
 ## Dependency categories
 
-Classify a candidate's dependencies to decide how the deepened module is tested across its seam:
+Classify candidate dependencies to set seam testing:
 
-- In-process (pure logic, in-memory state, no I/O): always deepenable; merge the modules and test through the new interface directly with no adapter.
-- Local-substitutable (local stand-ins like PGLite or in-memory FS): deepenable when the stand-in exists; test with the stand-in. Keep the seam internal with no port at the external interface.
-- Remote but owned (your own services across a network): define a port at the seam; inject an HTTP/gRPC/queue adapter in production and an in-memory adapter in tests.
-- True external (third-party services you do not control): inject the external dependency as a port and supply a mock adapter in tests.
+- In-process (pure logic, in-memory state, no I/O): always deepenable; merge and test via the new interface, no adapter.
+- Local-substitutable (local stand-ins like PGLite or in-memory FS): deepenable if a stand-in exists; test with it. Keep seam internal, no external port.
+- Remote but owned (your networked services): define a port at the seam; HTTP/gRPC/queue in prod, in-memory adapter in tests.
+- True external (unowned third-party services): inject as a port; mock adapter in tests.
 
 ## Seam discipline
 
-- One adapter is a hypothetical seam; two adapters is a real one. Introduce a port only when at least two adapters are justified (typically production and test).
-- Internal seams stay internal. Keep seams used only by a module's own implementation private rather than exposing them through the external interface.
+- One adapter is a hypothetical seam; two is real. Add a port only when two adapters are justified (e.g. prod and test).
+- Internal seams stay internal: keep implementation-only seams private, off the external interface.
 
 ## Testing strategy: replace, don't layer
 
-- Delete old unit tests on shallow modules once tests at the deepened module's interface exist.
-- The interface is the test surface: assert observable outcomes through the interface so tests survive internal refactors.
+- Delete old shallow unit tests once deepened interface tests exist.
+- Test through the interface on observable outcomes so tests survive internal refactors.

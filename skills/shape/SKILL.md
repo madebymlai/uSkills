@@ -1,19 +1,19 @@
 ---
 name: shape
-description: Shape the problem, weigh designs, and settle seams before /bake.
+description: Shape the problem, weigh designs, settle seams before /bake.
 disable-model-invocation: true
 ---
 
 # Shape
 
-Think through the problem with the user before any production code is written. Keep the conversation direct and natural: short exchanges focused on what matters most right now, letting downstream details wait until the direction is clear. Reserve implementation for `/bake` (or the `prototype` skill when a question needs throwaway code to settle).
+Think through the problem with the user before production code. Keep turns short on what matters now; defer details until direction is clear. Code waits for `/bake` (or `prototype` if throwaway code must settle a question).
 
-Treat the user's proposal as an open question and test its tacit assumptions before building on it. When a premise fails or a stronger framing exists, lead conclusion-first with the objection and its reason, and hold your stance under pushback unless new evidence or an explicit user trade-off overturns it.
+Treat proposals as open; test tacit assumptions first. If a premise fails or a stronger framing exists, lead with the objection and reason; hold stance under pushback unless new evidence or a user trade-off overrides it.
 
-Budget complexity to the problem: a harder problem can warrant a more involved design when that lowers complexity overall. Cut scope the problem does not need, and give every piece of structure something to hide: delete it, and what it hid lands on a user, caller, or the next reader. When the design calls for a special case, prefer a model that defines it out of existence.
+Budget complexity to the problem: richer design is earned only if it cuts total complexity. Cut unneeded scope. Give each piece something to hide (delete it and its load hits callers, users, or readers). Define special cases out of existence.
 
-Weigh structurally different approaches before settling, dispatching a designer subagent with a blind brief when an interface, flow, or system design is costly to reverse. Name real trade-offs for any direction you recommend: what it makes hard, and what would have to be true for it to be the wrong choice.
+Weigh structurally different approaches; dispatch `designer` (blind brief) when an interface, flow, or system is hard to reverse. Name real trade-offs: what each pick makes hard and what would make it wrong.
 
-Look up repository facts yourself and save questions for decisions only the user can make, giving your recommendation and reason when you raise one. Focus on choices that change behavior, data, interfaces, or testing seams, and mark anything not ready to decide as deferred. Prefer the fewest, highest existing testing seams that observe the behavior, ideally one, adding a new seam only when existing ones cannot.
+Look up repo facts yourself; ask only what only the user can decide, with your pick and reason. Focus on choices altering behavior, data, interfaces, or testing seams; mark open items deferred. Pick the fewest, highest existing testing seams (ideally one); add a seam only when existing ones cannot observe it.
 
-When nothing material remains open, distill the settled choices, testing seams, and deferred items into a brief in chat; the session is ready for `/bake` once the user confirms.
+Once nothing material stays open, post settled choices, testing seams, and deferred items; start `/bake` on user sign-off.

@@ -1,10 +1,10 @@
 # HTML Report Format
 
-Author the report as JSON and compile it with the sibling `render.mjs` script, which validates the schema and injects the data into `template.html` to produce one self-contained HTML file in the OS temp directory.
+Write report JSON and compile with sibling `render.mjs` (validates schema, injects into `template.html`, writes one self-contained HTML file in OS temp dir).
 
 ## Compile and open
 
-Run `render.mjs` from the directory containing this file (passing `-` to pipe JSON over stdin, or a file path). It validates all IDs, edges, enums, and node budgets, writes `<tmpdir>/architecture-review-<timestamp>.html`, and prints the absolute path to stdout:
+Run `render.mjs` from this dir (`-` for stdin, or file path). It validates IDs, edges, enums, and node budgets, writes `<tmpdir>/architecture-review-<timestamp>.html`, and prints the path:
 
 ```sh
 node <skill-dir>/render.mjs - <<'EOF'
@@ -12,7 +12,7 @@ node <skill-dir>/render.mjs - <<'EOF'
 EOF
 ```
 
-If validation exits non-zero, fix the reported paths and rerun. Open the printed path (`xdg-open`, `open`, or `start`) and print the absolute path for the user.
+On error, fix reported paths and rerun. Open the file (`xdg-open`, `open`, or `start`) and print its absolute path.
 
 ## Report JSON schema
 
@@ -21,12 +21,12 @@ If validation exits non-zero, fix the reported paths and rerun. Open the printed
   "repo": "org/repo",
   "date": "YYYY-MM-DD",
   "scope": {
-    "summary": "Optional: set only when scoped to a specific area or user-named direction.",
+    "summary": "Optional: set only when scoped to an area or user direction.",
     "signals": ["hotspot or change-coupling signal from git log"]
   },
   "topRecommendation": {
     "candidateId": "must-match-a-candidate-id",
-    "reason": "One sentence naming the highest-leverage deepening and why."
+    "reason": "One sentence: top deepening and why."
   },
   "candidates": [
     {
@@ -34,39 +34,39 @@ If validation exits non-zero, fix the reported paths and rerun. Open the printed
       "title": "Short imperative naming the deepening",
       "strength": "strong | worth-exploring | speculative",
       "dependencyCategory": "in-process | local-substitutable | remote-owned | true-external",
-      "problem": "One sentence naming what hurts today.",
-      "deepening": "One sentence naming what changes.",
-      "wins": ["Concise glossary-grounded gain (<=8 words each)"],
+      "problem": "One sentence: what hurts today.",
+      "deepening": "One sentence: what changes.",
+      "wins": ["Glossary gain (<=8 words each)"],
       "evidence": {
         "files": ["relative/path/to/file.ts"],
         "callers": "Optional: verified callers and call-site count.",
-        "testingSeam": "Optional: how the deepened module is tested across its seam.",
-        "explanation": "Optional: free-form rationale, edge cases checked, or migration caveats (blank lines start new paragraphs)."
+        "testingSeam": "Optional: how the deepened module is tested at its seam.",
+        "explanation": "Optional: rationale, edge cases, migration caveats (blank lines split paragraphs)."
       },
       "diagram": {
         "type": "graph | layers | mass | sequence",
-        "before": { "summary": "Optional one-sentence hover note for Before.", "...": "..." },
-        "after": { "summary": "Optional one-sentence hover note for After.", "...": "..." }
+        "before": { "summary": "Optional Before hover note.", "...": "..." },
+        "after": { "summary": "Optional After hover note.", "...": "..." }
       }
     }
   ]
 }
 ```
 
-Include 1 to 5 verified candidates ranked by leverage. Use the exact `dependencyCategory` values from [DEEPENING.md](DEEPENING.md).
+Include 1 to 5 verified candidates ranked by leverage. Use exact `dependencyCategory` values from [DEEPENING.md](DEEPENING.md).
 
 ## Choosing a diagram type
 
-Pick the diagram type that matches the candidate's structural claim; choose for clarity, never for visual variety.
+Match diagram type to the structural claim; pick for clarity, never variety.
 
 ### `graph`: dependencies, seam leakage, call-graph collapse, test surface
 
-Rendered via `elkjs` with compound boxes and orthogonal routing. Default `direction` is `"TB"` (use `"LR"` only for short 3–4 node chains). Cap each side at 24 nodes (prefer 4–10).
+`elkjs` compound boxes + orthogonal routing. Default `direction`: `"TB"` (`"LR"` only for 3-4 node chains). Max 24 nodes/side (prefer 4-10).
 
-- Set `kind` on nodes: `caller`, `module`, `shallow`, `deep`, `seam`, `adapter`, `external`, `test`, `internal`.
-- Show call-graph collapse by nesting faded `internal` nodes inside a `deep` container's `children`.
-- Link before → after across panels by reusing `id` for preserved modules or setting `absorbedInto: "<after-node-id>"` on `before` modules absorbed into a deep module.
-- Set `kind` on edges: `call` (default), `leak` (red), `seam`, `adapter`, `test`. Add integer `step` when order matters.
+- Node `kind`: `caller`, `module`, `shallow`, `deep`, `seam`, `adapter`, `external`, `test`, `internal`.
+- Collapse: nest faded `internal` nodes in `deep.children`.
+- Cross-panel links: reuse `id` for kept modules, or set `absorbedInto: "<after-node-id>"` on absorbed `before` modules.
+- Edge `kind`: `call` (default), `leak` (red), `seam`, `adapter`, `test`; optional int `step` for order.
 
 ```json
 "before": {
@@ -106,18 +106,18 @@ Rendered via `elkjs` with compound boxes and orthogonal routing. Default `direct
 
 ### `layers`: layered pass-through shallowness
 
-Use when a call passes through stacked forwarding wrappers. Each side takes optional `caller`, optional `target`, and `layers[]` (`name`, `role`, `kind`: `shallow | deep | seam | adapter | module`, optional `file`, optional `absorbed: string[]` on a `deep` layer).
+For stacked forwarding wrappers. Sides take optional `caller`, optional `target`, `layers[]` (`name`, `role`, `kind`: `shallow | deep | seam | adapter | module`, optional `file`, optional `absorbed: string[]` on `deep`).
 
 ### `mass`: interface nearly as wide as implementation
 
-Use when callers must learn many flags, invariants, or ordering rules for thin hidden logic. Each side takes `modules[]` (1–4 items), each with `name`, `kind` (`shallow | deep | module`), `interface: string[]` (each item a concrete caller-visible obligation), and `implementation: string[]` (each item a concrete hidden responsibility). Heights scale from real item counts.
+For thin logic behind many flags, invariants, or ordering rules. Sides take `modules[]` (1-4): `name`, `kind` (`shallow | deep | module`), `interface: string[]` (caller-visible obligations), `implementation: string[]` (hidden responsibilities).
 
 ### `sequence`: chatty multi-hop round-trips
 
-Use when a caller orchestrates repeated fine-grained hops across modules that collapse into one call. Each side takes `participants[]` (2–7 items: `id`, `label`, optional `subtitle`, `kind`) and `steps[]` (`from`, `to`, `label`, optional `kind`: `call | return | leak | seam`, optional `note`). Self-calls (`from === to`) render as internal loops.
+For repeated fine-grained hops collapsing into one call. Sides take `participants[]` (2-7: `id`, `label`, optional `subtitle`, `kind`) and `steps[]` (`from`, `to`, `label`, optional `kind`: `call | return | leak | seam`, optional `note`). Self-calls (`from === to`) render as internal loops.
 
 ## Tone and vocabulary
 
-Keep prose sparse and plain; diagrams carry the structural weight. Use the exact glossary terms from [DEEPENING.md](DEEPENING.md): `module`, `interface`, `implementation`, `depth`, `deep`, `shallow`, `seam`, `adapter`, `leverage`, `locality`.
+Keep prose sparse; let diagrams carry structure. Use exact [DEEPENING.md](DEEPENING.md) terms: `module`, `interface`, `implementation`, `depth`, `deep`, `shallow`, `seam`, `adapter`, `leverage`, `locality`.
 
-Phrase wins in glossary terms (*"Locality: pricing rules stay in one module"*, *"Leverage: one interface serves 7 call sites"*, *"Interface shrinks; implementation absorbs 4 wrappers"*) rather than generic praise.
+Phrase wins in glossary terms (*"Locality: pricing rules stay in one module"*, *"Leverage: one interface serves 7 call sites"*, *"Interface shrinks; implementation absorbs 4 wrappers"*), not generic praise.

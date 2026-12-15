@@ -1,61 +1,61 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs, intermittent failures, and performance regressions. Use when the root cause is unclear or the user asks to diagnose or debug.
+description: Diagnosis loop for hard bugs, flakes, and perf regressions. Use when root cause is unclear or asked to debug.
 ---
 
 # Diagnosing Bugs
 
-Each phase ends on a gate. Move to the next phase only when the gate holds.
+Each phase ends on a gate. Advance only when it holds.
 
 ## Phase 1: Build a tight feedback loop
 
-This phase is the skill: with a tight signal that goes red on the bug, everything after it is mechanical. If you catch yourself reading code to form a theory before a red command exists, stop and build the loop first.
+This phase is the skill: once a tight signal goes red on the bug, the rest is mechanical. Reading code to theorize before a red command exists? Stop; build the loop first.
 
-Pick the fastest automated signal that reaches the bug:
+Pick the fastest automated signal hitting the bug:
 
-- Standard paths: a failing seam test, HTTP or CLI script, snapshot diff, or browser check (headless script or browser tools) asserting on DOM, console, or network.
-- Trace replay: save a real request, payload, or event log to disk and replay it through the code path in isolation.
-- Minimal harness: boot the smallest subsystem that invokes the failing path directly.
-- Property or fuzz loop: run hundreds of generated inputs to expose "sometimes wrong output" bugs.
-- Bisection or differential loop: automate a check for `git bisect run`, or run the same input across old vs new versions or configs and diff outputs.
-- Human-in-the-loop (last resort): when manual UI steps are unavoidable, copy and fill in `scripts/hitl-loop.template.sh`, have the user run it in their terminal, and read its saved structured result file.
+- Standard: failing seam test, HTTP/CLI script, snapshot diff, or browser check (headless script or browser tools) asserting DOM, console, or network.
+- Trace replay: save a real request, payload, or event log; replay it in isolation.
+- Minimal harness: boot the smallest subsystem invoking the failing path.
+- Property/fuzz loop: run hundreds of generated inputs for intermittent wrong output.
+- Bisect/differential: automate `git bisect run`, or diff one input across old vs. new versions/configs.
+- HITL (last resort): if manual UI steps are unavoidable, copy and fill `scripts/hitl-loop.template.sh`, have the user run it, and read its result file.
 
-Tighten the loop until it is fast, deterministic (pinned clock, seeded RNG, isolated state), unattended, and sharp (asserts the exact symptom, not just a non-zero exit). For Heisenbugs or intermittent flakes, amplify the failure rate first (repeat, parallelize, add contention, constrain resources, or narrow timing windows) until it reproduces reliably (a 50% flake is debuggable; 1% is not).
+Tighten until fast, deterministic (pinned clock, seeded RNG, isolated state), unattended, and sharp (exact symptom, not just non-zero exit). For Heisenbugs/flakes, amplify failure rate first (repeat, parallelize, add contention, constrain resources, narrow timing) until reliable (50% flake is debuggable; 1% is not).
 
-If you cannot build a loop, stop, list what you tried, and ask the user for access, a captured artifact (HAR, logs, core dump, recording), or temporary instrumentation; wait for a loop before hypothesizing.
+Cannot build a loop? Stop, list attempts, ask the user for access, a captured artifact (HAR, logs, core dump, recording), or temp instrumentation; wait before theorizing.
 
-Gate: one named command, already run with its output shown, that goes red on the user's exact symptom, runs fast and unattended, and repeats reliably.
+Gate: one named command, run with output shown, red on the exact symptom, fast, unattended, repeatable.
 
 ## Phase 2: Minimize the repro
 
-Record the baseline error, output, or timing from Phase 1, then shrink the repro by cutting unrelated inputs, callers, config, and steps (re-running after each cut to confirm the exact same symptom still fails, not an adjacent error).
+Log Phase 1's baseline error, output, or timing. Strip unrelated inputs, callers, config, and steps one by one, re-running each time to confirm the exact same symptom fails.
 
-Gate: a small, isolated repro with unrelated layers and inputs stripped away that still fails on the exact baseline symptom.
+Gate: small, isolated repro with unrelated layers/inputs gone, still red on the baseline symptom.
 
 ## Phase 3: Hypothesize
 
-Write 3 to 5 ranked, falsifiable hypotheses before testing any of them (single-hypothesis debugging anchors on the first plausible guess), each with a concrete prediction: if X is the cause, Y clears or worsens the failure. Discard or sharpen guesses that cannot make one.
+Write 3 to 5 ranked, falsifiable hypotheses before testing any (single-hypothesis debugging anchors on the first guess), each predicting what clears or worsens failure. Drop or sharpen non-predictive guesses.
 
-When working interactively, share the ranked list with the user before testing so domain context can re-rank or prune it, then proceed without blocking.
+If interactive, post the ranked list before testing so domain context can re-rank or prune it, then continue without blocking.
 
 ## Phase 4: Instrument and bisect
 
-Design each probe to discriminate between competing hypotheses, and change one variable at a time to avoid confounding factors or observer effects that mask timing bugs.
+Design probes to split competing hypotheses; change one variable at a time so confounders or observer effects do not mask timing bugs.
 
-Prefer a debugger or REPL where available; otherwise place targeted boundary logs tagged with a unique `[DEBUG-<id>]` prefix so cleanup is one grep.
+Use a debugger or REPL first; else add boundary logs tagged `[DEBUG-<id>]` for one-grep cleanup.
 
-For performance regressions, capture a baseline measurement (timing harness, profiler, or query plan) and bisect before changing code.
+For perf regressions, measure a baseline (timing harness, profiler, query plan) and bisect before editing code.
 
-Gate: before editing production code, state the confirmed mechanism in two sentences: where the wrong state originates (not merely where it threw) and why it produces the symptom.
+Gate: before editing prod code, state the confirmed mechanism in two sentences: where wrong state originates (not just where it threw) and why it causes the symptom.
 
 ## Phase 5: Fix and lock down
 
-Fix the mechanism where the wrong state originates; swallowing exceptions, widening guards, adding retries, or loosening assertions at the throw site only suppresses the symptom.
+Fix where wrong state originates; swallowing errors, widening guards, adding retries, or loosening checks at the throw site only masks symptoms.
 
-Write a regression test before fixing when a real seam exists: a boundary that reproduces the bug pattern as callers actually hit it, asserting the mechanism rather than "does not throw". If every available seam is too shallow to reproduce the real chain or concurrency pattern, report the missing seam as a finding and skip the shallow test.
+Write a failing regression test first when a real seam exists (caller bug pattern, asserting mechanism, not "does not throw"). If every seam is too shallow for the chain or concurrency, report the missing seam and skip the shallow test.
 
-Watch the regression test fail on the expected symptom (when present), apply the fix, watch it pass, and re-run the un-minimized Phase 1 command to confirm the original symptom is gone.
+Watch the test fail on the symptom, apply the fix, watch it pass, and re-run the un-minimized Phase 1 command to confirm the original symptom is gone.
 
 ## Phase 6: Cleanup
 
-Before declaring done: grep for your `[DEBUG-...]` prefix and remove every temporary log, delete any throwaway harness or debug script, verify the Phase 1 loop and regression test stay green after cleanup (or note the missing seam), and record the confirmed mechanism in the commit or PR message.
+Before done: grep `[DEBUG-...]` and remove temp logs, delete throwaway harnesses/scripts, confirm Phase 1 loop and regression test stay green (or note the missing seam), and record the confirmed mechanism in the commit/PR message.

@@ -1,31 +1,31 @@
 ---
 name: tdd
-description: TDD at public seams. Use before implementing logic, state, or public interfaces, or when asked to write tests or use TDD.
+description: TDD at public seams. Use before coding logic, state, or public interfaces, or when asked for tests/TDD.
 ---
 
 # Test-Driven Development
 
-Write tests from the spec at public seams before implementing; code-exposed tests inherit the implementation's bugs.
+Write spec-based tests at public seams before coding; code-exposed tests inherit the code's bugs.
 
 ## Workflow
 
-1. Work from the public API seams already agreed in the brief or conversation; only when seams are unnamed or contract behavior is ambiguous, ask whoever dispatched you before writing tests (proposing candidate seams with what each catches and misses). Locate existing tests covering the files you touch.
-2. Write the seam tests for the settled behavior (happy paths, boundaries, and failure modes) using independent oracles. Run them before implementing and verify the failure output is red for the right reason: missing behavior or an assertion mismatch, not a syntax, import, type, or fixture error.
-3. Implement cleanly until the new tests and affected existing tests pass.
-4. On green, refactor duplication or awkward structure with test files untouched; a behavior-preserving refactor breaking a test exposes a change-detector test to rewrite at the seam. For multi-behavior changes, repeat per behavior rather than writing every test for a whole subsystem up front.
+1. Use public API seams already agreed in brief/chat; ask whoever dispatched you (proposing seams with what each catches/misses) only if seams are unnamed or behavior is unclear. Find existing tests for touched files.
+2. Write seam tests for settled behavior (happy paths, boundaries, failure modes) using independent oracles. Run them before coding; verify red for the right reason (missing behavior or assertion mismatch, not syntax, import, type, or fixture errors).
+3. Code cleanly until new and affected existing tests pass.
+4. On green, refactor with test files untouched; if a behavior-preserving refactor breaks a test, rewrite that change-detector test at the seam. For multi-behavior work, loop per behavior instead of testing a whole subsystem up front.
 
 ## Guardrails
 
-Never weaken an assertion, skip or delete a test, or special-case test inputs to reach green. When an existing or spec-backed test blocks you, stop and report the contradiction; revise a new test only when the spec itself proves its oracle was wrong.
+Never weaken assertions, skip/delete tests, or special-case test inputs. If an existing or spec-backed test blocks you, stop and report it; edit a new test only if the spec proves its oracle wrong.
 
-Derive every test oracle from the spec, pre/post-conditions, worked examples, or captured samples rather than helpers or transforms in the code under test, which create tautological or bug-validating tests. Pair examples with property or invariant assertions when behavior spans a wide input space.
+Derive every test oracle from the spec, pre/post-conditions, worked examples, or captured samples, never from code-under-test helpers (tautological or bug-validating tests). Pair examples with property/invariant checks on wide input spaces.
 
-Use state testing at public API seams rather than inspecting private state, internal call sequences, unpromised shapes, exact error prose, or mere type and property existence, which create brittle change-detector tests and overspecification.
+Use state testing at public API seams; skip private state, call order, unpromised shapes, exact error prose, and bare type/property existence (change-detector tests, overspecification).
 
-Follow the test-double fidelity ladder (real implementations first, fakes second, stubs or mocks only at unowned external or non-deterministic boundaries) and avoid interaction testing on stubs or internal collaborators.
+Follow the test-double fidelity ladder (real first, fakes second, stubs/mocks only at unowned external or non-deterministic boundaries); skip interaction testing on stubs or internal collaborators.
 
-Keep assertions unconditional and specific (no branches guarding assertions, no assertion-free or truthy-only checks) to prevent rotten green tests; on critical logic, verify a deliberate fault in the implementation turns the test red (a mutation check).
+Keep assertions unconditional and specific (no guarded, empty, or truthy-only checks) to stop rotten green tests; on critical logic, run a mutation check (inject a fault; verify red).
 
-Keep every test hermetic and deterministic: inject clocks and seeded RNG, isolate state and filesystem, replace sleeps with observable conditions, avoid network and order dependence, and never assert on unordered collection order or copy flaky patterns from neighboring tests.
+Keep tests hermetic and deterministic: inject clock/seeded RNG, isolate state/FS, wait on conditions (no sleep), no network or order dependence, never assert unordered collection order or copy flaky patterns.
 
-Cover one coherent behavior per test and name it for the scenario and expected outcome, avoiding assertion roulette so any failure pinpoints what broke without reading the test body.
+Test one coherent behavior per test, named for scenario and outcome, preventing assertion roulette so failures name what broke without reading the test.

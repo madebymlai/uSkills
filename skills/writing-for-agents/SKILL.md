@@ -1,58 +1,58 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+description: Writing docs for agents. Use when creating or editing skills, AGENTS.md, or CLAUDE.md.
 ---
 
-Operational reference for any document an agent consumes (a skill, `AGENTS.md`/`CLAUDE.md`, or a pointed-to doc). Packaging differs; the levers that make an agent's _process_ predictable are the same. For skill frontmatter, invocation choice, and router skills, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md).
+Reference for any agent-read doc (skill, `AGENTS.md`/`CLAUDE.md`, pointed-to doc). Packaging differs; the levers making the agent's _process_ predictable are the same. For skill frontmatter, invocation, and routers, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md).
 
 ## Context pointers and the two loads
 
-Every document or pointer spends either context load (always-loaded tokens and attention paid on every turn, such as `AGENTS.md` or a model-invoked skill description) or cognitive load (the human acting as index, remembering what exists and when to invoke it). Spend cognitive load only where human judgment matters. Pointed-to material escapes context load down to its pointer line; unpointed material rides wholly on cognitive load.
+Every doc spends context load (always-loaded tokens/attention per turn: `AGENTS.md`, model-invoked descriptions) or cognitive load (human remembering what exists and when to call it). Spend cognitive load only where human judgment matters. Pointers cap context load at one line; unpointed docs ride wholly on cognitive load.
 
-A context pointer names out-of-context material and encodes when to reach it. Its _wording_, not its target, controls trigger reliability: when a must-have doc fires inconsistently, sharpen the pointer first and inline the material only if sharpening fails. Because always-loaded pointers cost every turn, prune them harder than bodies: front-load the leading word, state what the material is plus one trigger per genuinely distinct branch (collapsing synonyms), and cut identity the body already carries.
+A context pointer names out-of-context material and when to load it. Its _wording_, not target, sets trigger reliability: if a must-have doc misfires, sharpen the pointer first; inline only if sharpening fails. Prune always-loaded pointers hardest: front-load the leading word, state what it is plus one trigger per distinct branch (collapse synonyms), cut identity the body carries.
 
 ## Information hierarchy and splitting
 
-Documents mix steps (ordered actions) and reference (on-demand rules or facts). Place every piece on the right rung of the ladder: in-file steps, in-file reference (flat peer-sets are fine, not a smell), or disclosed reference (sibling or external files behind context pointers, loaded only when triggered).
+Docs mix steps (ordered actions) and reference (on-demand rules/facts). Place each item on its rung: in-file steps, in-file reference (flat peer-sets are fine), or disclosed reference (sibling/external files behind pointers, loaded on trigger).
 
-Use progressive disclosure to protect top-level legibility and stop reference from burying steps (a variance lever, not just token savings). Apply the branching test: inline what every branch needs, and push branch-specific reference behind pointers.
+Use progressive disclosure to protect top legibility and keep reference from burying steps (a variance lever, not just token savings). Branching test: inline what all branches need; disclose branch-only reference behind pointers.
 
-Within a file, co-locate each concept's definition, rules, and caveats under one heading rather than scattering them across headings (distinct from duplication, which repeats one meaning across sites). When a document suffers sprawl (too long even with every line live and unique), disclose reference behind pointers or split it.
+Co-locate a concept's definition, rules, and caveats under one heading instead of scattering them (distinct from duplication: repeating one meaning across sites). Cure sprawl (too long even when every line is live and unique) via disclosure or splitting.
 
-Split a document only when the cut earns its added load: by sequence when visible post-completion steps tempt premature completion on the current step (beware merging sequences for the same reason), or by invocation for skills (see [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md)).
+Split only when earned: by sequence when visible post-completion steps pull premature completion on the current step (beware merging sequences for the same reason), or by invocation for skills ([`SKILL-MECHANICS.md`](SKILL-MECHANICS.md)).
 
 ## Steps and completion criteria
 
-End every step on a completion criterion that is both checkable and exhaustive.
+End every step on a checkable, exhaustive completion criterion.
 
-Sharpen clarity so done versus not-done is binary (a vague bound like "understanding reached" invites premature completion toward visible steps ahead). Defend in order: tighten the bound first; only if it is irreducibly fuzzy _and_ you observe rushing, hide later steps across a real context boundary (a handoff or subagent dispatch; an inline call clears nothing).
+Sharpen clarity so done vs. not-done is binary ("understanding reached" pulls premature completion toward steps ahead). Defend in order: tighten the bound first; only if irreducibly fuzzy _and_ rushing occurs, hide later steps across a real context boundary (handoff or subagent; inline calls clear nothing).
 
-Raise demand so thorough legwork is latent in the wording ("every modified model accounted for" beats "produce a change list"). Apply exhaustiveness bars to flat reference too ("every rule applied").
+Raise demand so thorough legwork lives in the bound ("every modified model accounted for" > "produce a change list"). Put exhaustiveness bars on flat reference too ("every rule applied").
 
 ## Leading words and finding the wording
 
-A leading word is an established concept already in model pretraining (_seam_, _red_, _tight_, _tracer bullets_). Repeat it as a token, never as a restated sentence, to anchor execution in the body (and focus flat reference) and invocation across prompts, docs, and codebase. The name outweighs surrounding prose; never coin jargon, which spends definition tokens on a word the agent skips. Refactor multi-word restatements and fuzzy gates into sharp leading words ("fast, deterministic, low-overhead" -> _tight_; "a loop you believe in" -> _red_).
+A leading word is a concept already in pretraining (_seam_, _red_, _tight_, _tracer bullets_). Repeat it as a token, never a sentence, to anchor execution in body/flat reference and invocation across prompts, docs, and code. The name outweighs prose around it; never coin jargon (wastes definition tokens and gets skipped). Collapse restatements and fuzzy gates into sharp leading words ("fast, deterministic, low-overhead" -> _tight_; "a loop you believe in" -> _red_).
 
-Prompt the positive target for generative behavior: lexical prohibitions ("don't think of an elephant") prime the forbidden concept. Reserve prohibitions for hard scope or action guardrails you cannot phrase positively, and pair them with the positive target.
+Prompt the positive target for generation: lexical bans ("don't think of an elephant") prime the banned concept. Reserve bans for hard scope/action guardrails you cannot phrase positively, paired with the positive target.
 
-Phrasing variance outweighs task difficulty, and confidence from the inside does not predict which wording survives. Treat your first phrasing as a draft and go find the canonical term: search wide before narrow, describing the failure or page you want without naming expected sources (which pre-filters to confirmation bias), then adopt the recurring domain term (_tautological test_, _over-editing_, _seam_) rather than a paraphrase.
+Phrasing variance beats task difficulty; inside confidence does not predict survival. Treat first phrasing as a draft: search wide before narrow, describing the failure without naming expected sources (avoiding confirmation bias), then adopt the recurring domain term (_tautological test_, _over-editing_, _seam_) over paraphrases.
 
 ## Phrasing and rule budgets
 
-State each rule in one plain sentence carrying its name and firing condition; avoid splitting a rule across a bold heading, definition line, and trigger line.
+State each rule in one plain sentence carrying name and firing condition; skip bold heading + definition + trigger splits.
 
-Use plain sentences over markup (tags, capitals, bold emphasis). Reserve numbered lists strictly for true sequences: numbering independent rules implies execution order and lower priority for later items.
+Plain sentences beat markup (tags, caps, bold). Number true sequences only; numbering independent rules implies order and lower priority for later items.
 
-Omit verbatim code or layout templates from exploratory documents, where concrete snippets cause surface anchoring and template propagation.
+Cut verbatim code/layout templates from exploratory docs; snippets cause surface anchoring and template propagation.
 
-Count rules, not only words: adherence drops past roughly forty simultaneous instructions. At that point, split the document or move work into a separate pass rather than polishing one dense page.
+Count rules, not just words: adherence drops past ~40 simultaneous instructions. Split or run a separate pass instead of polishing one dense page.
 
 ## Pruning
 
-Keep each meaning in a single source of truth so changes are one-place edits and no meaning inflates past its real rank (the inverse of a leading word, which intentionally repeats a token, never a definition).
+Keep each meaning in a single source of truth so edits stay one-place and no rule outranks its tier (unlike leading words, which repeat a token, never a definition).
 
-Treat the environment as a source of truth: do not cache cheap lookups (`package.json`, config files, directory layout, `--help`). Record only unwritten conventions, rationale, and gotchas the repo does not confess.
+Use the environment as truth: skip cheap lookups (`package.json`, configs, directory layout, `--help`). Record only unwritten conventions, rationale, and hidden gotchas.
 
-Prune for relevance on every edit, cutting exposition, disclosable branches, and stale lines before sediment accumulates.
+Prune for relevance on every edit: cut exposition, disclosable branches, and stale lines before sediment settles.
 
-Hunt no-ops sentence by sentence against the model's default behavior: settle disagreements by running the document, not by debate, and delete failing sentences whole rather than trimming words. Apply the same test to leading words, upgrading ones too weak to beat the default (_be thorough_ -> _relentless_).
+Hunt no-ops line by line against model defaults: test by running, not debate; delete failing lines whole. Grade leading words the same way, upgrading weak ones (_be thorough_ -> _relentless_).

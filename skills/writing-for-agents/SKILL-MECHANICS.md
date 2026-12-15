@@ -1,20 +1,20 @@
 # Skill mechanics
 
-Skill-specific branch of [`writing-for-agents`](SKILL.md): frontmatter, invocation choice, and router skills.
+Skill branch of [`writing-for-agents`](SKILL.md): frontmatter, invocation, and routers.
 
 ## Invocation
 
-Choose between the two loads:
+Pick a load:
 
-- Model-invoked (omit `disable-model-invocation`): keeps `description` always loaded as a top-level context pointer, enabling autonomous agent discovery, cross-skill invocation, and direct user invocation. Write a model-facing pointer carrying the trigger branches per `SKILL.md`. All-reference model-invoked skills also serve as shared reference other skills can invoke.
-- User-invoked (`disable-model-invocation: true`): strips `description` from agent reach, costing zero context load in exchange for human cognitive load (neither the agent nor other skills can fire it). Write `description` as a one-line human summary with trigger lists stripped.
+- Model-invoked (omit `disable-model-invocation`): keeps `description` always loaded as a top-level pointer for agent discovery, cross-skill calls, and direct user calls. Write a model-facing pointer with trigger branches per `SKILL.md`. All-reference model-invoked skills also hold shared reference other skills invoke.
+- User-invoked (`disable-model-invocation: true`): hides `description` from agents; zero context load, spends human cognitive load (only humans can call it, never agents or skills). Write a one-line human summary with triggers stripped.
 
-Default to user-invoked when a skill only ever fires by hand; pay model-invocation's context load only when the agent or another skill must reach it. Shared reference needed by two user-invoked skills cannot live in either: push it to a plain external file both point to.
+Default to user-invoked when fired only by hand; pay context load only when agents or other skills must reach it. Shared reference for two user-invoked skills goes in a plain external file both point to.
 
 ## Splitting by invocation
 
-Split off a model-invoked skill only when a distinct leading word you actually use in prompts should trigger it independently, or another skill must reach it, earning its permanent context load.
+Split off a model-invoked skill only when a distinct prompt leading word should trigger it alone, or another skill must reach it, earning permanent context load.
 
 ## Router skills
 
-When user-invoked skills multiply past what a human can remember, add one user-invoked router skill listing each skill and when to reach for it. It only hints: user-invoked skills have no agent-visible description, so only the human can fire them.
+When user-invoked skills outgrow human memory, add one user-invoked router listing each skill and when to use it. It only hints: user-invoked skills have no agent-visible description, so only humans fire them.

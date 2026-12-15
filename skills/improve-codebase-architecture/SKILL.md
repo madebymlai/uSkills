@@ -1,40 +1,40 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for high-leverage deepening opportunities and present verified candidates as a visual HTML report.
+description: Scan a codebase for high-leverage deepening refactors and render verified candidates as an HTML report.
 disable-model-invocation: true
 ---
 
 # Improve Codebase Architecture
 
-Surface structural friction across a codebase and propose high-leverage deepening refactors that turn shallow modules into deep ones, improving testability and AI-navigability.
+Find structural friction; propose high-leverage deepening refactors turning shallow modules deep for testability and AI navigability.
 
-Read [DEEPENING.md](DEEPENING.md) first and use its exact vocabulary, dependency categories, and seam principles throughout.
+Read [DEEPENING.md](DEEPENING.md) first; use its exact vocabulary, dependency categories, and seam rules.
 
 ## Process
 
 ### 1. Scope via hotspots and change coupling
 
-Deepening pays off where code changes often and is hard to reason about (YAGNI): routine edits to simple files and complex files nobody touches both earn little from refactoring.
+Deepen where code churns and hurts to read (YAGNI): skip simple churning files and complex untouched files.
 
-- If the user named a direction (a module, subsystem, or pain point), scope to that area.
-- Otherwise, mine git history (`git log --name-only`) for two objective signals across both application and test code: hotspots (files with high churn and high nesting, branching, or size) and change coupling (files across separate modules that repeatedly change in the same commits). Widen the net only if history shows no clear hotspot.
+- If the user named a target (module, subsystem, pain point), scope there.
+- Else mine `git log --name-only` across app and test code for hotspots (high churn + nesting/branching/size) and change coupling (files across modules co-changing repeatedly). Widen only if history shows no hotspot.
 
 ### 2. Scout and verify candidates
 
-Send a scout subagent to trace the scoped seams, locating definitions, callers, and tests, and reading representative call sites to find structural friction:
+Dispatch `scout` to trace scoped seams, definitions, callers, tests, and call sites for friction:
 
-- Shallow pass-throughs and classitis: modules that fail the deletion test (deleting them makes complexity vanish rather than spread across callers) or force readers to bounce across tiny wrappers to understand one concept.
-- Branch and mode sprawl: ad-hoc booleans, nullable modes, or special cases bolted onto existing flows that a cleaner state model, pulling complexity downward, or defining errors out of existence would eliminate.
-- Seam leakage and wrong ownership: feature logic leaking into shared paths, co-changing files split across misplaced seams, or bespoke helpers duplicating a canonical module.
-- Weak contracts: casts, unnecessary optionality, or silent fallbacks papering over unclear invariants, or non-atomic multi-step flows that can leave partial state.
-- Test friction: pure helpers extracted solely for unit testing while real bugs hide in caller wiring, or code that cannot be tested cleanly through its external interface.
+- Shallow pass-throughs and classitis: modules failing the deletion test (deleting shrinks complexity instead of spreading it) or forcing hops across tiny wrappers.
+- Branch and mode sprawl: ad-hoc booleans, nullable modes, or special cases removable via a cleaner state model, pulling complexity down, or defining errors out of existence.
+- Seam leakage and wrong ownership: feature logic in shared paths, co-changing files split across bad seams, or bespoke duplicates of a canonical module.
+- Weak contracts: casts, needless optionality, silent fallbacks hiding invariants, or non-atomic flows leaving partial state.
+- Test friction: pure helpers split out just for unit tests while bugs hide in wiring, or code untestable at its external interface.
 
-Be ambitious: look for reframings that make whole branches, modes, or layers unnecessary rather than better organized. Apply a strict materiality gate before accepting any candidate. Re-open the cited callers and tests to confirm no caller relies on the behavior you plan to change, and verify the proposal spends complexity well: the new structure must delete more complexity than it adds. Reject candidates that merely relocate complexity, optimize for file line count, chase style, or introduce speculative abstractions where boring direct code is clearer.
+Seek reframings that delete whole branches, modes, or layers. Apply a strict materiality gate: re-open cited callers and tests to confirm no caller depends on changed behavior, and verify the new structure deletes more complexity than it adds. Reject complexity relocation, line-count chasing, style tweaks, or speculative abstractions where direct code is clearer.
 
-Gate: at most 3 to 5 verified, high-conviction candidates ranked by leverage (or report explicitly that nothing cleared the materiality bar and stop).
+Gate: at most 3 to 5 verified, high-conviction candidates ranked by leverage (or report nothing cleared the bar and stop).
 
 ### 3. Present candidates as an HTML report
 
-Read [HTML-REPORT.md](HTML-REPORT.md), serialize the verified candidates as JSON matching its schema, and compile the report with `render.mjs` (in this skill's directory) into a self-contained HTML file in the OS temp directory (`<tmpdir>/architecture-review-<timestamp>.html`) so nothing lands in the repo. Open the printed file path for the user (`xdg-open`, `open`, or `start`) and print the absolute path.
+Read [HTML-REPORT.md](HTML-REPORT.md), write verified candidates as schema-valid JSON, compile via sibling `render.mjs` into `<tmpdir>/architecture-review-<timestamp>.html` (nothing in repo). Open it (`xdg-open`, `open`, or `start`) and print its absolute path.
 
-Stop after writing and opening the report; hold interface proposals for `/shape` once the user picks a candidate.
+Stop after opening; leave interface design for `/shape` once the user picks a candidate.

@@ -1,10 +1,10 @@
 # Multi-Window Slicing
 
-Use when context isolation beats a single window. Cut along context into the fewest self-contained vertical slices (tracer bullets), each verifiable end to end in one fresh window. When a repo-wide change cannot stay green slice by slice, sequence it as expand-contract (add the new form beside the old, migrate call sites in green batches, remove the old form once unused).
+Use when isolated windows beat one window. Cut into the fewest vertical slices (tracer bullets), each verifiable end to end in one fresh window. If a repo-wide change cannot stay green per slice, use expand-contract (add new beside old, migrate callers in green batches, delete old once unused).
 
-1. File a `beads` epic as a container and one child task per slice. Wire blocking edges with `bd dep add` only where one slice genuinely gates another (shared contracts or prefactoring first), leaving independent slices unblocked so `bd ready` exposes parallel work. Print `bd graph <epic-id> --compact` in chat before dispatching workers.
-2. When slices share unfamiliar groundwork, dispatch one scout subagent to write notes outside the repository so workers skip redundant discovery.
-3. Launch one worker subagent per `bd ready` slice in parallel, each in its own git worktree and branch off the topic branch. Create each worktree first and give the subagent that path as its working directory. Pass pointers only, such as the epic id, ticket id, note path, and topic branch tip, so workers read the source directly rather than lossy summaries. Instruct each worker to commit its work and merge the topic branch tip into its branch before reporting done.
-4. As each worker finishes, merge its branch into the topic branch inside the topic worktree, remove the slice worktree and branch, close its ticket, and dispatch any newly `bd ready` slices until every child ticket is closed. Settle a blocked worker before launching downstream dependents.
+1. File a `beads` epic plus one child per slice. Add `bd dep add` edges only where one slice gates another (shared contracts/prefactoring first) so `bd ready` exposes parallel work. Print `bd graph <epic-id> --compact` before launching workers.
+2. If slices share unfamiliar code, send one `scout` to write notes outside the repo.
+3. Run one `worker` per `bd ready` slice in parallel, each in its own worktree and branch off the topic branch (create worktrees first; pass path as cwd). Pass pointers only (epic id, ticket id, note path, topic tip) so workers read sources directly. Require each worker to commit and merge topic tip before reporting done.
+4. As each worker finishes, merge its branch into the topic worktree, delete its slice worktree/branch, close its ticket, and launch newly `bd ready` slices. Unblock stuck workers before launching dependents.
 
-If `bd` is not installed, track the slice graph and briefs as files in the OS temp directory (`mktemp -d`) and pass those paths instead.
+Without `bd`, store slice graph and briefs in `mktemp -d` and pass paths.
