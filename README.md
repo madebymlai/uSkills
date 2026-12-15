@@ -11,7 +11,7 @@
 
 μSkills (*micro skills*) is a small collection of focused skills and subagents for coding agents, packaged once for **Antigravity**, **Claude Code**, and **Pi**.
 
-As models get more capable, heavy multi-stage agent frameworks and permanent spec pipelines get in the way more than they help. μSkills takes the opposite bet: keep every skill small, single-purpose, and sharp. A good micro skill does not lecture the model on basics it already follows; it targets one specific failure mode, states clear triggers and stopping criteria, and stays out of context until it is actually needed.
+As models get more capable, heavy multi-stage agent frameworks and permanent spec pipelines get in the way more than they help. μSkills takes the opposite approach: keep every skill small, single-purpose, and sharp. A good micro skill does not lecture the model on basics it already follows; it targets one specific failure mode, states clear triggers and stopping criteria, and stays out of context until it is actually needed.
 
 Everything here is working material shaped in day-to-day engineering on demanding codebases: systems code, multi-module refactors, test-heavy trading infrastructure, and hard debugging sessions. Each skill exists because a real failure kept recurring: writing production code before tacit assumptions were tested, writing tests that mirror implementation details, losing coherence mid-refactor in a crowded context window, or turning review feedback into unexamined scope creep.
 
