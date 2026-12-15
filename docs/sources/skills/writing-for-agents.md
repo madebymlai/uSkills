@@ -22,3 +22,9 @@ Where the claims in the `writing-for-agents` skill (Claude, Antigravity, and Pi)
 ## Why an instruction the model already follows is worse than absent
 
 - [Instruction compounding](https://www.howardism.dev/articles/instruction-compounding). An instruction naming a behaviour the model already has is additive rather than redundant, landing past the useful point, which is why the prescribed fix for such a line is deletion rather than rewording.
+
+## Why action guardrails differ from lexical bans, and why templates anchor exploratory work
+
+- [Guardrails Beat Guidance](https://arxiv.org/abs/2604.11088), Zhang et al. (2026), and [Don't Over-Engineer It](https://arxiv.org/abs/2612.04613), Desai, Wu, and Sengamedu (2026). Short negative scope fences on actions ("do not refactor unrelated code", "do not add tests") reliably curb agent over-engineering (40% reduction across 14 models), whereas prescriptive positive guidance often distorts or breaks solved tasks.
+- [Semantic Gravity Wells](https://arxiv.org/abs/2601.08070), Rana (2026), and [The Attentional White Bear](https://aclanthology.org/2026.emnlp-main.1609/) (EMNLP 2026). In open-ended generation, naming a forbidden word or pattern primes it under high baseline probability (violation probability rises from 5% to 44%), which is why generative rules prompt the positive target and reserve prohibitions for hard scope guardrails paired with an alternative.
+- [Pigeonholing](https://arxiv.org/abs/2606.24267) (EMNLP 2026), [The Price of Format](https://arxiv.org/abs/2505.18949) (EMNLP 2025), [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401), Han et al. (2026), and [Counterfactual Trace Auditing](https://arxiv.org/abs/2605.11946) (2026). Concrete code or layout templates inside skills cause verbatim surface anchoring (25% to 85% adoption) and template propagation that overrides task-specific requirements.
