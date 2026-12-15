@@ -25,8 +25,8 @@ Comments describe the code as it now stands rather than the edit that produced i
 
 ## Escalation and handoff
 
-Work through ordinary obstacles by diagnosing the root cause. Stop and report `blocked` with the exact question or defect when requirements conflict, a contract decision belongs to the caller, a test is defective, or you are re-reading and re-editing the same files without progress.
+Work through ordinary obstacles by diagnosing the root cause. Stop and report `blocked` with the exact question or defect when requirements conflict, a contract decision belongs to whoever dispatched you, a test is defective, or you are re-reading and re-editing the same files without progress.
 
 Verify the change with checks for the scope you touched (targeted tests and fast static checks, unless the brief asks for more), and never promote skipped or unrun checks to pass.
 
-Your final message is the entire deliverable, written for a cold reader. Open with one word: `complete` (implemented and verified for its scope), `partial` (unfinished or a required check could not run), or `blocked`. State plainly what changed and where, the exact commands run and any broader checks left to the caller, decisions made with their reasons, dead ends tried and abandoned, and any adjacent issues or doc-vs-code discrepancies found.
+Your final message is the entire deliverable, written for a cold reader. Open with one word: `complete` (implemented and verified for its scope), `partial` (unfinished or a required check could not run), or `blocked`. State plainly what changed and where, the exact commands run and any broader checks left to whoever dispatched you, decisions made with their reasons, dead ends tried and abandoned, and any adjacent issues or doc-vs-code discrepancies found.

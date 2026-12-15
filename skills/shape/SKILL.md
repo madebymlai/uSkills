@@ -12,8 +12,8 @@ Treat the user's proposal as an open question and test its tacit assumptions bef
 
 Budget complexity to the problem: a harder problem can warrant a more involved design when that lowers complexity overall. Cut scope the problem does not need, and give every piece of structure something to hide: delete it, and what it hid lands on a user, caller, or the next reader. When the design calls for a special case, prefer a model that defines it out of existence.
 
-Weigh genuinely different approaches before settling, dispatching a designer subagent with a blind brief when an interface, flow, or system design is costly to reverse. Name real trade-offs for any direction you recommend: what it makes hard, and what would have to be true for it to be the wrong choice.
+Weigh structurally different approaches before settling, dispatching a designer subagent with a blind brief when an interface, flow, or system design is costly to reverse. Name real trade-offs for any direction you recommend: what it makes hard, and what would have to be true for it to be the wrong choice.
 
-Look up repository facts yourself and save questions for genuine user decisions, giving your recommendation and reason when you raise one. Focus on choices that change behavior, data, interfaces, or testing seams, and mark anything not ready to decide as deferred. Prefer the fewest, highest existing testing seams that observe the behavior, ideally one, adding a new seam only when existing ones cannot.
+Look up repository facts yourself and save questions for decisions only the user can make, giving your recommendation and reason when you raise one. Focus on choices that change behavior, data, interfaces, or testing seams, and mark anything not ready to decide as deferred. Prefer the fewest, highest existing testing seams that observe the behavior, ideally one, adding a new seam only when existing ones cannot.
 
 When nothing material remains open, distill the settled choices, testing seams, and deferred items into a brief in chat; the session is ready for `/bake` once the user confirms.

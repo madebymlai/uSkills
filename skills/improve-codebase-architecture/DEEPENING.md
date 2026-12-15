@@ -19,10 +19,10 @@ Use these terms consistently instead of "component," "service," "API," or "bound
 
 Classify a candidate's dependencies to decide how the deepened module is tested across its seam:
 
-1. In-process (pure logic, in-memory state, no I/O): always deepenable; merge the modules and test through the new interface directly with no adapter.
-2. Local-substitutable (local stand-ins like PGLite or in-memory FS): deepenable when the stand-in exists; test with the stand-in. Keep the seam internal with no port at the external interface.
-3. Remote but owned (your own services across a network): define a port at the seam; inject an HTTP/gRPC/queue adapter in production and an in-memory adapter in tests.
-4. True external (third-party services you do not control): inject the external dependency as a port and supply a mock adapter in tests.
+- In-process (pure logic, in-memory state, no I/O): always deepenable; merge the modules and test through the new interface directly with no adapter.
+- Local-substitutable (local stand-ins like PGLite or in-memory FS): deepenable when the stand-in exists; test with the stand-in. Keep the seam internal with no port at the external interface.
+- Remote but owned (your own services across a network): define a port at the seam; inject an HTTP/gRPC/queue adapter in production and an in-memory adapter in tests.
+- True external (third-party services you do not control): inject the external dependency as a port and supply a mock adapter in tests.
 
 ## Seam discipline
 
