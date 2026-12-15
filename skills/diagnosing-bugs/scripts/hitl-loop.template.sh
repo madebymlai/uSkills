@@ -8,10 +8,14 @@
 #   4. Read RESULT_FILE (default: /tmp/hitl-result.txt) once they finish.
 #
 # Helpers:
-#   do_step   "<action>"         Prompt user to perform an action (never captured; use for logins)
-#   ask_yn    VAR "<question>"   Ask a yes/no question (records "yes" or "no")
-#   ask_text  VAR "<question>"   Ask for a single-line observation (Enter to skip)
-#   ask_paste VAR "<question>"   Ask for multi-line text/errors (empty line to finish)
+#   do_step    "<action>"              Prompt user to perform an action (never captured; use for logins)
+#   ask_yn     VAR "<question>"        Ask a yes/no question (records "yes" or "no")
+#   ask_choice VAR "<question>" A B…   Ask user to pick a numbered option (records chosen label)
+#   ask_text   VAR "<question>"        Ask for a single-line observation (Enter to skip)
+#   ask_paste  VAR "<question>"        Ask for multi-line text/errors (empty line to finish)
+#
+# Regular bash commands (resetting state, capturing local logs before/after a
+# `do_step`, checking DB/files) can be interleaved directly between steps.
 
 set -euo pipefail
 
@@ -62,6 +66,27 @@ ask_yn() {
       n|no)  printf -v "$var" 'no';  break ;;
       *)     printf '    %sPlease type y or n.%s\n' "$C_YELLOW" "$C_RESET" ;;
     esac
+  done
+  CAPTURED_KEYS+=("$var")
+}
+
+ask_choice() {
+  local var="$1" question="$2"
+  shift 2
+  local options=("$@") i=0 pick=""
+  STEP=$((STEP + 1))
+  printf '\n%s[%d] CHOOSE:%s %s\n' "$C_BOLD" "$STEP" "$C_RESET" "$question"
+  for i in "${!options[@]}"; do
+    printf '    %s%d)%s %s\n' "$C_CYAN" "$((i + 1))" "$C_RESET" "${options[$i]}"
+  done
+  while true; do
+    printf '    [1-%d]: ' "${#options[@]}"
+    read -r pick
+    if [[ "$pick" =~ ^[0-9]+$ ]] && (( pick >= 1 && pick <= ${#options[@]} )); then
+      printf -v "$var" '%s' "${options[$((pick - 1))]}"
+      break
+    fi
+    printf '    %sPlease enter a number from 1 to %d.%s\n' "$C_YELLOW" "${#options[@]}" "$C_RESET"
   done
   CAPTURED_KEYS+=("$var")
 }
@@ -122,7 +147,12 @@ header "$TITLE" "$WATCH_FOR"
 
 do_step "Open the app at http://localhost:3000 and sign in."
 ask_yn REPRODUCED "Click 'Export'. Did the bug happen?"
-ask_paste ERROR_MSG "Paste the error message or console output, if any."
+ask_choice OUTCOME "What happened after clicking 'Export'?" \
+  "Nothing happened" \
+  "Spinner hung forever" \
+  "Error banner appeared" \
+  "Downloaded wrong or empty file"
+ask_paste ERROR_MSG "Paste any error message or console output, if shown."
 
 # --- edit above ---------------------------------------------------------
 
