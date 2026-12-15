@@ -13,16 +13,16 @@ This phase is the skill: with a tight signal that goes red on the bug, everythin
 
 Pick the fastest automated signal that reaches the bug:
 
-- Standard paths: a failing test at the nearest seam, a curl or HTTP script against a dev server, a CLI run diffed against a known-good snapshot, or a headless browser script (Playwright or Puppeteer) asserting on DOM, console, or network.
+- Standard paths: a failing seam test, HTTP or CLI script, snapshot diff, or browser check (headless script or browser tools) asserting on DOM, console, or network.
 - Trace replay: save a real request, payload, or event log to disk and replay it through the code path in isolation.
-- Minimal harness: boot the smallest subsystem (mocking unrelated dependencies) that invokes the failing path directly.
+- Minimal harness: boot the smallest subsystem that invokes the failing path directly.
 - Property or fuzz loop: run hundreds of generated inputs to expose "sometimes wrong output" bugs.
 - Bisection or differential loop: automate a check for `git bisect run`, or run the same input across old vs new versions or configs and diff outputs.
 - Human-in-the-loop (last resort): when manual UI steps are unavoidable, copy and fill in `scripts/hitl-loop.template.sh`, have the user run it in their terminal, and read its saved structured result file.
 
-Tighten the loop until it is fast (seconds, not minutes), deterministic (pinned clock, seeded RNG, isolated state and network), unattended, and sharp (asserts the user's exact symptom rather than merely crashing or exiting non-zero). For intermittent bugs or Heisenbugs, amplify the reproduction rate first by repeating 100x, parallelizing, adding contention, constraining resources, or narrowing timing windows until it reproduces reliably (a 50% flake is debuggable; 1% is not).
+Tighten the loop until it is fast, deterministic (pinned clock, seeded RNG, isolated state), unattended, and sharp (asserts the exact symptom, not just a non-zero exit). For Heisenbugs or intermittent flakes, amplify the failure rate first (repeat, parallelize, add contention, constrain resources, or narrow timing windows) until it reproduces reliably (a 50% flake is debuggable; 1% is not).
 
-If you genuinely cannot build a loop, stop, list what you tried, and ask the user for environment access, a captured artifact (such as a HAR, logs, core dump, or recording), or temporary instrumentation. Wait for a loop before hypothesizing.
+If you cannot build a loop, stop, list what you tried, and ask the user for access, a captured artifact (HAR, logs, core dump, recording), or temporary instrumentation; wait for a loop before hypothesizing.
 
 Gate: one named command, already run with its output shown, that goes red on the user's exact symptom, runs fast and unattended, and repeats reliably.
 
@@ -34,7 +34,7 @@ Gate: a small, isolated repro with unrelated layers and inputs stripped away tha
 
 ## Phase 3: Hypothesize
 
-Write 3 to 5 ranked, falsifiable hypotheses before testing any of them; single-hypothesis debugging anchors on the first plausible guess. State each as a concrete prediction: if X is the cause, changing Y will clear the failure or changing Z will worsen it. Discard or sharpen any guess that cannot make a falsifiable prediction.
+Write 3 to 5 ranked, falsifiable hypotheses before testing any of them (single-hypothesis debugging anchors on the first plausible guess), each with a concrete prediction: if X is the cause, Y clears or worsens the failure. Discard or sharpen guesses that cannot make one.
 
 When working interactively, share the ranked list with the user before testing so domain context can re-rank or prune it, then proceed without blocking.
 
@@ -42,9 +42,9 @@ When working interactively, share the ranked list with the user before testing s
 
 Design each probe to discriminate between competing hypotheses, and change one variable at a time to avoid confounding factors or observer effects that mask timing bugs.
 
-Prefer a debugger or REPL inspection where available; otherwise place targeted logs at module boundaries that separate hypotheses, tagged with a unique prefix such as `[DEBUG-a4f2]` so cleanup is one grep.
+Prefer a debugger or REPL where available; otherwise place targeted boundary logs tagged with a unique `[DEBUG-<id>]` prefix so cleanup is one grep.
 
-For performance regressions, establish a baseline measurement first, such as a timing harness, profiler, or query plan, and bisect before changing code.
+For performance regressions, capture a baseline measurement (timing harness, profiler, or query plan) and bisect before changing code.
 
 Gate: before editing production code, state the confirmed mechanism in two sentences: where the wrong state originates (not merely where it threw) and why it produces the symptom.
 
