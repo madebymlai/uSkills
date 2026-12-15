@@ -9,7 +9,7 @@ Write tests from the spec at public seams before implementing; code-exposed test
 
 ## The loop
 
-1. Confirm the public API seams and any ambiguous contract behavior with whoever dispatched you before writing tests; when seams are unnamed, propose candidates with what each catches and misses. Locate existing tests covering the files you touch, and draft a short test list of scenarios and edge cases from the spec without horizontal slicing.
+1. Work from the public API seams already agreed in the brief or conversation; only when seams are unnamed or contract behavior is ambiguous, ask whoever dispatched you before writing tests (proposing candidate seams with what each catches and misses). Locate existing tests covering the files you touch, and draft a short test list of scenarios and edge cases from the spec without horizontal slicing.
 2. Pull one vertical slice from the test list and write a single failing test at the seam with an independent oracle. Run it before implementing and quote the failure output proving it is red for the right reason: missing behavior or an assertion mismatch, not a syntax, import, type, or fixture error.
 3. Write the minimal implementation that turns the slice and affected existing tests green, without implementing ahead for unwritten items on the test list.
 4. On green, refactor duplication or awkward structure with test files untouched; a behavior-preserving refactor breaking a test exposes a change-detector test to rewrite at the seam. Repeat from step 2 until the test list is cleared.
