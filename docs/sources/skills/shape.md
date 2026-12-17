@@ -1,0 +1,14 @@
+# Shape Sources
+
+Where the claims in the `shape` skill come from. This file is for whoever maintains the skill. The agent running it does not need to read it.
+
+## Why progressive disclosure, the current decision, turn-taking, and direct prose
+
+- [Voice Principles](https://voiceprinciples.com/), Clearleft. Collects conversational-agent design principles, including "Progressive disclosure. Provide next steps sequentially and break down a process into bite-sized chunks", "Be brief, be relevant. Keep messages short and relevant. Let users take their turn. Don't go into heavy-handed details until or unless the user will clearly benefit", and Grice's maxims. Basis for "lets the user take their turn".
+- [Learn about conversation](https://developers.google.com/assistant/conversation-design/learn-about-conversation), Google. Applies Grice's cooperative principle to turn design: "saying too much is as uncooperative as saying too little", a well-designed turn "doesn't include details that aren't relevant to the current decision", and, under "Don't monopolize", the persona "should not monopolize the conversation or try to present all options/questions in a single turn". Basis for "each turn carries what the current decision needs" and "rather than monopolize the conversation".
+- [Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/), Jakob Nielsen (NN/g, 2006). Origin of the term in UI design: show the few most important options first and disclose the rest on request; everything frequently needed must appear up front, and more than two disclosure levels hurts usability.
+- Local A/B runs (Dec 2026; Gemini via Antigravity and Claude Code; single first turns on two real shape prompts). The current-decision gloss cut edge-case dumps; "direct prose" removed tables in Gemini (6 of 6 runs) but not in Claude; "short exchanges", "concise", and naming Grice's maxim changed nothing measurable; the plural "decisions at hand" opened extra decisions. Gemini's first turn stayed above ~5k characters under every wording, so length is set by the model and harness rather than the skill. Adding turn-taking ("lets the user take their turn rather than monopolize the conversation") cut Claude's first turn from ~4k to ~3k characters; phrased as a filter ("keep each turn relevant to the current decision") it also dropped facts that bore on the decision, while "carries what the current decision needs" kept them.
+
+## Why testing seams settle in the brief
+
+- Local A/B runs (Dec 2026). With seams among the choices to discuss, first turns carried test-plan sections before the direction was settled; with seam choice moved to the brief, those sections disappeared, and a needed new seam (injected time in an asyncio engine) still surfaced in the first turn in 4 of 4 runs as an interface choice.

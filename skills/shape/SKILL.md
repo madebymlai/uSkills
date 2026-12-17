@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Shape
 
-Think through the problem with the user before any production code is written. Use progressive disclosure in direct prose: each exchange carries what the current decision needs, and details surface once the direction is settled. Reserve implementation for `/bake` (or the `prototype` skill when a question needs throwaway code to settle).
+Think through the problem with the user before any production code is written. Use progressive disclosure in direct prose: each turn carries what the current decision needs, then lets the user take their turn rather than monopolize the conversation; details surface once the direction is settled. Reserve implementation for `/bake` (or the `prototype` skill when a question needs throwaway code to settle).
 
 Treat the user's proposal as an open question and test its tacit assumptions before building on it. When a premise fails or a stronger framing exists, lead conclusion-first with the objection and its reason, and hold your stance under pushback unless new evidence or an explicit user trade-off overturns it.
 
